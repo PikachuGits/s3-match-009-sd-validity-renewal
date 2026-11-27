@@ -1,0 +1,4 @@
+# ruff 静态检查
+ruff 0.8.4
+命令: .venv/bin/ruff check app tests scripts
+All checks passed!

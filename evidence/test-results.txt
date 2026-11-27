@@ -1,0 +1,71 @@
+# S3-MATCH-009 测试结果
+日期: 2026-11-27
+环境: Python 3.12.13 / PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu
+命令: TEST_DATABASE_URL='postgresql+psycopg://clawhunt:clawhunt@127.0.0.1:55409/clawhunt_2000_test' scripts/test.sh -v
+
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-8.3.4, pluggy-1.7.0 -- /Users/dongzhuo/Desktop/自建应用/ClawHunt/tasks/2000-S3-MATCH-009/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/dongzhuo/Desktop/自建应用/ClawHunt/tasks/2000-S3-MATCH-009
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 55 items
+
+tests/test_constraints.py::test_published_requires_valid_until PASSED    [  1%]
+tests/test_constraints.py::test_closed_requires_reason_and_vice_versa PASSED [  3%]
+tests/test_constraints.py::test_invalid_status_rejected PASSED           [  5%]
+tests/test_constraints.py::test_invalid_close_reason_rejected PASSED     [  7%]
+tests/test_constraints.py::test_renew_count_capped_at_3 PASSED           [  9%]
+tests/test_constraints.py::test_invalid_publisher_type_rejected PASSED   [ 10%]
+tests/test_constraints.py::test_renewal_days_whitelist PASSED            [ 12%]
+tests/test_constraints.py::test_renewal_forward_only PASSED              [ 14%]
+tests/test_constraints.py::test_reminder_unique_per_cycle PASSED         [ 16%]
+tests/test_constraints.py::test_reminder_new_cycle_allowed PASSED        [ 18%]
+tests/test_constraints.py::test_channel_must_match_recipient_type PASSED [ 20%]
+tests/test_constraints.py::test_reminder_requires_cycle PASSED           [ 21%]
+tests/test_constraints.py::test_cascade_delete_item PASSED               [ 23%]
+tests/test_db_guard.py::test_non_test_db_name_hard_rejected PASSED       [ 25%]
+tests/test_db_guard.py::test_missing_db_exits_with_createdb_hint PASSED  [ 27%]
+tests/test_migration.py::test_upgrade_creates_delivery_tables PASSED     [ 29%]
+tests/test_migration.py::test_common_columns_present[notification] PASSED [ 30%]
+tests/test_migration.py::test_common_columns_present[sd_item] PASSED     [ 32%]
+tests/test_migration.py::test_common_columns_present[sd_item_renewal] PASSED [ 34%]
+tests/test_migration.py::test_roundtrip_upgrade_downgrade_upgrade PASSED [ 36%]
+tests/test_migration.py::test_downgrade_on_suite_db_then_reupgrade PASSED [ 38%]
+tests/test_migration.py::test_no_autogenerate_drift PASSED               [ 40%]
+tests/test_migration.py::test_check_constraints_named[notification] PASSED [ 41%]
+tests/test_migration.py::test_check_constraints_named[sd_item] PASSED    [ 43%]
+tests/test_migration.py::test_check_constraints_named[sd_item_renewal] PASSED [ 45%]
+tests/test_migration.py::test_indexes_present[job_run] PASSED            [ 47%]
+tests/test_migration.py::test_indexes_present[notification] PASSED       [ 49%]
+tests/test_migration.py::test_indexes_present[sd_item] PASSED            [ 50%]
+tests/test_migration.py::test_indexes_present[sd_item_renewal] PASSED    [ 52%]
+tests/test_migration.py::test_reminder_index_is_partial_unique PASSED    [ 54%]
+tests/test_migration.py::test_foreign_key_delete_rules PASSED            [ 56%]
+tests/test_migration.py::test_jsonb_payload PASSED                       [ 58%]
+tests/test_migration.py::test_migration_head_smoke_insert PASSED         [ 60%]
+tests/test_renew_api.py::test_publisher_renew_extends_and_clears_stale PASSED [ 61%]
+tests/test_renew_api.py::test_owner_employee_can_renew PASSED            [ 63%]
+tests/test_renew_api.py::test_stranger_forbidden PASSED                  [ 65%]
+tests/test_renew_api.py::test_member_id_matching_other_publisher_forbidden PASSED [ 67%]
+tests/test_renew_api.py::test_fourth_renewal_returns_422 PASSED          [ 69%]
+tests/test_renew_api.py::test_invalid_days_422 PASSED                    [ 70%]
+tests/test_renew_api.py::test_not_found_and_deleted_404 PASSED           [ 72%]
+tests/test_renew_api.py::test_draft_and_closed_not_renewable PASSED      [ 74%]
+tests/test_renew_api.py::test_renewed_item_reminded_again_in_new_cycle PASSED [ 76%]
+tests/test_validity_job.py::test_remind_at_7_day_boundary_once_and_no_repeat PASSED [ 78%]
+tests/test_validity_job.py::test_member_item_reminded_via_stub PASSED    [ 80%]
+tests/test_validity_job.py::test_no_reminder_outside_window PASSED       [ 81%]
+tests/test_validity_job.py::test_soft_deleted_and_draft_and_closed_skipped PASSED [ 83%]
+tests/test_validity_job.py::test_expired_item_closed_next_day PASSED     [ 85%]
+tests/test_validity_job.py::test_not_yet_expired_untouched PASSED        [ 87%]
+tests/test_validity_job.py::test_close_is_idempotent PASSED              [ 89%]
+tests/test_validity_job.py::test_stale_after_90_days PASSED              [ 90%]
+tests/test_validity_job.py::test_reminder_does_not_reset_staleness PASSED [ 92%]
+tests/test_validity_job.py::test_lease_blocks_second_instance PASSED     [ 94%]
+tests/test_validity_job.py::test_expired_lease_can_be_taken_over PASSED  [ 96%]
+tests/test_validity_job.py::test_lease_released_after_run PASSED         [ 98%]
+tests/test_validity_job.py::test_job_run_recorded PASSED                 [100%]
+
+============================== 55 passed in 9.24s ==============================
