@@ -1,0 +1,13 @@
+# 操作方复验记录（用户独立复跑）
+
+日期：2026-11-27
+方式：用户在本机按 README 指引，于交付目录内用任务自身 .venv 复跑测试套件。
+
+命令：
+    TEST_DATABASE_URL='postgresql+psycopg://clawhunt:clawhunt@127.0.0.1:55409/clawhunt_2000_test' scripts/test.sh
+
+结果（用户报告）：
+    55 项测试全部通过（55 passed in 8.85s），退出码 0。
+
+作者原始自测记录见 evidence/test-results.txt（55 passed in 9.24s，
+Python 3.12.13 / PostgreSQL 16.16），两次结果一致。
